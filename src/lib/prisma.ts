@@ -1,22 +1,25 @@
-// @ts-expect-error: Mengatasi perbedaan resolusi modul Prisma versi terbaru
 import { PrismaClient } from "@prisma/client";
-
-/**
- * Mencegah pembuatan instance PrismaClient baru secara berlebihan saat Next.js
- * melakukan hot reload (terutama pada mode development `pnpm dev`).
- * Tanpa pola singleton ini, setiap file yang melakukan re-import prisma
- * akan membuka koneksi database baru yang dapat menghabiskan kuota koneksi PostgreSQL.
- */
+import { PrismaPg } from "@prisma/adapter-pg";
+import { Pool } from "pg";
 
 const prismaClientSingleton = () => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  return new (PrismaClient as any)({
+  const connectionString = process.env.DATABASE_URL;
+
+  if (!connectionString) {
+    throw new Error("DATABASE_URL belum diatur di environment (.env.local).");
+  }
+
+  const pool = new Pool({ connectionString });
+  const adapter = new PrismaPg(pool);
+
+  return new PrismaClient({
+    adapter,
     log: ["error", "warn"],
   });
 };
 
 declare const globalThis: {
-  prismaGlobal: ReturnType<typeof prismaClientSingleton>;
+  prismaGlobal?: ReturnType<typeof prismaClientSingleton>;
 } & typeof global;
 
 const prisma = globalThis.prismaGlobal ?? prismaClientSingleton();

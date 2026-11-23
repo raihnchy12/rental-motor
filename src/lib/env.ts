@@ -2,31 +2,41 @@ import { z } from "zod";
 
 /**
  * Skema validasi untuk Environment Variables sisi server.
+ *
+ * Catatan penting:
+ * - Untuk field OPSIONAL, gunakan `.optional().or(z.literal(""))` agar
+ *   empty string ("") dari .env.local tidak memicu error validasi.
+ * - Next.js menganggap `FOO=""` sebagai string kosong, bukan undefined.
+ * - Field WAJIB tidak boleh di-set "" — akan fail (sesuai harapan).
  */
 const serverEnvSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
-  DATABASE_URL: z.string().url("DATABASE_URL harus berupa URL PostgreSQL yang valid"),
-  DIRECT_URL: z.string().url("DIRECT_URL harus berupa URL yang valid").optional(),
 
-  // Auth & Keamanan (Wajib minimal 32 karakter)
+  // --- Wajib ---
+  DATABASE_URL: z.string().url("DATABASE_URL harus berupa URL PostgreSQL yang valid"),
+  DIRECT_URL: z.string().url("DIRECT_URL harus berupa URL yang valid").optional().or(z.literal("")),
   AUTH_SECRET: z.string().min(32, "AUTH_SECRET wajib diisi dan minimal 32 karakter"),
   AUTH_URL: z.string().url("AUTH_URL harus berupa URL yang valid"),
   CRON_SECRET: z.string().min(32, "CRON_SECRET wajib diisi dan minimal 32 karakter"),
 
-  // Storage S3 (Opsional di development, wajib jika production)
+  // --- Opsional di dev, wajib di production (dicek terpisah oleh helper) ---
   S3_ENDPOINT: z.string().url().optional().or(z.literal("")),
-  S3_REGION: z.string().min(1).optional(),
-  S3_BUCKET: z.string().min(1).optional(),
-  S3_ACCESS_KEY: z.string().min(1).optional(),
-  S3_SECRET_KEY: z.string().min(1).optional(),
+  S3_REGION: z.string().min(1).optional().or(z.literal("")),
+  S3_BUCKET: z.string().min(1).optional().or(z.literal("")),
+  S3_ACCESS_KEY: z.string().min(1).optional().or(z.literal("")),
+  S3_SECRET_KEY: z.string().min(1).optional().or(z.literal("")),
 
-  // Resend / Email
-  RESEND_API_KEY: z.string().min(1).optional(),
+  RESEND_API_KEY: z.string().min(1).optional().or(z.literal("")),
   EMAIL_FROM: z.string().email().optional().or(z.literal("")),
 
-  // Sentry & Turnstile Secret
   SENTRY_DSN: z.string().url().optional().or(z.literal("")),
-  TURNSTILE_SECRET_KEY: z.string().min(1).optional(),
+  TURNSTILE_SECRET_KEY: z.string().min(1).optional().or(z.literal("")),
+
+  // Build-time vars (tidak divalidasi strict, hanya untuk type-safe access)
+  SENTRY_ORG: z.string().optional().or(z.literal("")),
+  SENTRY_PROJECT: z.string().optional().or(z.literal("")),
+  SENTRY_AUTH_TOKEN: z.string().optional().or(z.literal("")),
+  ENABLE_DEBUG_ROUTES: z.enum(["true", "false"]).optional().or(z.literal("")),
 });
 
 /**
@@ -34,7 +44,7 @@ const serverEnvSchema = z.object({
  */
 const clientEnvSchema = z.object({
   NEXT_PUBLIC_BASE_URL: z.string().url("NEXT_PUBLIC_BASE_URL harus berupa URL yang valid"),
-  NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().min(1).optional(),
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().min(1).optional().or(z.literal("")),
 });
 
 const _mergedEnv = {
@@ -52,6 +62,10 @@ const _mergedEnv = {
   RESEND_API_KEY: process.env.RESEND_API_KEY,
   EMAIL_FROM: process.env.EMAIL_FROM,
   SENTRY_DSN: process.env.SENTRY_DSN,
+  SENTRY_ORG: process.env.SENTRY_ORG,
+  SENTRY_PROJECT: process.env.SENTRY_PROJECT,
+  SENTRY_AUTH_TOKEN: process.env.SENTRY_AUTH_TOKEN,
+  ENABLE_DEBUG_ROUTES: process.env.ENABLE_DEBUG_ROUTES,
   TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY,
   NEXT_PUBLIC_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL,
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,

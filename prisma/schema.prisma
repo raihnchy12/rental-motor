@@ -1,20 +1,308 @@
-datasource db {
-  provider  = "postgresql"
-  url       = env("DATABASE_URL")
-  directUrl = env("DIRECT_URL")
-}
+// ============================================================================
+// Sistem Rental Motor Yogyakarta — Prisma Schema
+// Prinsip:
+//   - Semua DateTime memakai @db.Timestamptz(3) (UTC di DB, WIB di layer UI)
+//   - Policy immutable: setiap perubahan = baris baru dengan version+1
+//   - Booking menyimpan policySnapshot agar perhitungan lanjutan tidak
+//     terpengaruh perubahan policy di masa depan
+//   - Kolom periode (tstzrange) & EXCLUDE constraint dibuat via migration
+//     SQL kustom (DB-003), bukan oleh Prisma. Jangan hapus deklarasi
+//     Unsupported di bawah — mencegah Prisma mendeteksi drift.
+// ============================================================================
 
 generator client {
   provider = "prisma-client-js"
 }
 
-// Model contoh awal untuk verifikasi Prisma Client
-model Motor {
-  id          String   @id @default(cuid())
-  nama        String
-  platNomor   String   @unique
-  hargaSewa   Int
-  status      String   @default("READY")
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================================
+// ENUMS
+// ============================================================================
+
+enum Role {
+  OWNER
+  STAFF
+}
+
+enum UnitStatus {
+  READY
+  RENTED
+  MAINTENANCE
+}
+
+enum PolicyScope {
+  GLOBAL
+  TYPE
+  UNIT
+}
+
+enum BillingMode {
+  HOURLY
+  HYBRID
+  FULL_DAY
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  ACTIVE
+  RETURNED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+  LATE
+}
+
+enum ExtendStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+// ============================================================================
+// AUTH
+// ============================================================================
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  nama         String
+  role         Role     @default(STAFF)
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @db.Timestamptz(3)
+}
+
+// ============================================================================
+// ARMADA
+// ============================================================================
+
+model Unit {
+  id        String     @id @default(cuid())
+  platNomor String     @unique
+  tipe      String
+  slug      String     @unique
+  status    UnitStatus @default(READY)
+
+  // Relasi policy override di level unit (opsional di MVP, tapi disiapkan)
+  policyId String?
+  policy   Policy? @relation(fields: [policyId], references: [id])
+
+  bookings  Booking[]
+  blackouts Blackout[]
+
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(3)
+  deletedAt DateTime? @db.Timestamptz(3) // soft delete
+
+  @@index([status])
+  @@index([tipe])
+}
+
+model Blackout {
+  id     String @id @default(cuid())
+  unitId String
+  unit   Unit   @relation(fields: [unitId], references: [id], onDelete: Cascade)
+
+  mulai   DateTime @db.Timestamptz(3)
+  selesai DateTime @db.Timestamptz(3)
+  alasan  String
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([unitId, mulai, selesai])
+}
+
+// ============================================================================
+// POLICY (immutable, versioned)
+// ============================================================================
+
+model Policy {
+  id            String      @id @default(cuid())
+  scope         PolicyScope
+  scopeKey      String? // null untuk GLOBAL, tipe motor untuk TYPE, unit.id untuk UNIT
+  version       Int
+  effectiveFrom DateTime    @default(now()) @db.Timestamptz(3)
+
+  billingMode BillingMode @default(HYBRID)
+
+  // Tarif (Rupiah, integer)
+  hargaPerJam  Int
+  hargaHarian  Int
+  minDurasiJam Int  @default(12)
+  hargaMinimum Int?
+
+  // Diskon (persen, integer 0–100, tidak kumulatif)
+  diskonMingguan Int @default(0)
+  diskonBulanan  Int @default(0)
+
+  // Buffer (jam)
+  bufferJam         Int @default(2)
+  bufferAntarJemput Int @default(3)
+
+  // Denda (JSON terstruktur, divalidasi zod di aplikasi)
+  dendaTier  Json
+  graceMenit Int  @default(15)
+
+  // Deposit & operasional
+  depositNominal Int    @default(0)
+  jamBuka        String @default("08:00")
+  jamTutup       String @default("20:00")
+  biayaLuarJam   Int    @default(0)
+
+  // Booking behavior
+  pendingTimeoutMenit Int @default(120)
+  maxDurasiHari       Int @default(30)
+
+  // Refund (% dari DP)
+  refundH3Persen     Int @default(100)
+  refundH1Persen     Int @default(50)
+  refundNoShowPersen Int @default(0)
+
+  // Metadata & audit
+  createdBy    String // User.id (OWNER)
+  changeReason String?
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+
+  units Unit[]
+
+  @@unique([scope, scopeKey, version])
+  @@index([scope, scopeKey, effectiveFrom])
+}
+
+// ============================================================================
+// CUSTOMER
+// ============================================================================
+
+model Customer {
+  id            String  @id @default(cuid())
+  nama          String
+  noHp          String  @unique // format: 08xxxxxxxxxx
+  email         String?
+  ktpUrl        String? // S3 key (privat)
+  simUrl        String? // S3 key (privat)
+  isBlacklisted Boolean @default(false)
+  lateCount     Int     @default(0)
+
+  bookings Booking[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+}
+
+// ============================================================================
+// BOOKING (inti transaksi)
+// ============================================================================
+
+model Booking {
+  id          String @id @default(cuid())
+  kodeBooking String @unique // RMJ-XXXXXX
+
+  unitId String
+  unit   Unit   @relation(fields: [unitId], references: [id])
+
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id])
+
+  // Periode sewa (UTC)
+  mulai             DateTime @db.Timestamptz(3)
+  selesai           DateTime @db.Timestamptz(3)
+  bufferSampai      DateTime @db.Timestamptz(3) // = selesai + buffer (snapshot)
+  denganAntarJemput Boolean  @default(false)
+
+  // Snapshot policy (immutable per booking)
+  policyVersionId String
+  policySnapshot  Json
+
+  // Harga (snapshot, tidak dihitung ulang dengan policy terbaru)
+  hargaDasar Int
+  diskon     Int @default(0)
+  totalHarga Int
+
+  // Status & timeline aktual
+  status         BookingStatus @default(PENDING)
+  dikonfirmasiAt DateTime?     @db.Timestamptz(3)
+  diambilAt      DateTime?     @db.Timestamptz(3)
+  dikembalikanAt DateTime?     @db.Timestamptz(3)
+
+  // Pembayaran
+  dpNominal      Int?
+  dpBuktiUrl     String? // S3 key (privat)
+  depositNominal Int?
+
+  // Relasi
+  extendRequests ExtendRequest[]
+  penaltyLog     PenaltyLog?
+
+  // Metadata
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  // ---------------------------------------------------------------------------
+  // Generated column untuk EXCLUDE constraint (dibuat di DB-003).
+  // JANGAN dihapus — Prisma perlu tahu kolom ini ada agar tidak detect drift.
+  // Tipe Unsupported membuat Prisma skip operasi CRUD di kolom ini.
+  // ---------------------------------------------------------------------------
+  periode Unsupported("tstzrange")?
+
+  @@index([unitId, status, mulai, bufferSampai])
+  @@index([customerId])
+  @@index([status, createdAt])
+}
+
+model ExtendRequest {
+  id        String  @id @default(cuid())
+  bookingId String
+  booking   Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  tambahanJam   Int
+  status        ExtendStatus @default(PENDING)
+  alasanTolak   String?
+  hargaTambahan Int?
+
+  requestedAt DateTime  @default(now()) @db.Timestamptz(3)
+  decidedAt   DateTime? @db.Timestamptz(3)
+
+  @@index([bookingId, status])
+}
+
+model PenaltyLog {
+  id        String  @id @default(cuid())
+  bookingId String  @unique
+  booking   Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  telatMenit     Int
+  tierLabel      String
+  dendaNominal   Int
+  alasanOverride String? // untuk force majeure / override owner
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+}
+
+// ============================================================================
+// AUDIT & SYSTEM
+// ============================================================================
+
+model AuditLog {
+  id        String  @id @default(cuid())
+  actorType String // "USER" | "SYSTEM" | "CUSTOMER"
+  actorId   String?
+  action    String // e.g., "booking.create", "policy.create_version"
+  entityId  String?
+  before    Json?
+  after     Json?
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([entityId])
+  @@index([action, createdAt])
+}
+
+model SystemSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
 }

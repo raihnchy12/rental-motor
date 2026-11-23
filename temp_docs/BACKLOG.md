@@ -580,7 +580,7 @@ Verifikasi manual: buka URL preview Vercel (HTTP 200). Dengan ENABLE_DEBUG_ROUTE
 - **Story:** US-1.1 — Setup project
 - **Estimate:** 1h
 - **Dependencies:** SETUP-010
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -588,8 +588,8 @@ Verifikasi: jalankan `pnpm lint`, `pnpm typecheck`, `pnpm test` secara lokal dan
 
 **Acceptance Criteria:**
 
-- [ ] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
-- [ ] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
+- [x] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
+- [x] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
 
 ---
 
@@ -600,7 +600,7 @@ Verifikasi: jalankan `pnpm lint`, `pnpm typecheck`, `pnpm test` secara lokal dan
 - **Story:** US-1.2 — Prisma schema + migration ⚠️ KRITIS
 - **Estimate:** 1.5h
 - **Dependencies:** SETUP-011
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -613,7 +613,7 @@ Buat prisma/schema.prisma dari PRD Section 4.1 (generator, datasource, enum Role
 
 **Acceptance Criteria:**
 
-- [ ] Validate lolos dan semua DateTime bertipe timestamptz.
+- [x] Validate lolos dan semua DateTime bertipe timestamptz.
 
 ---
 
