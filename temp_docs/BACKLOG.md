@@ -692,7 +692,7 @@ Tambahkan bagian "Database & Migrasi" di README.md yang menjelaskan: (1) constra
 - **Story:** US-1.2 — Prisma schema + migration ⚠️ KRITIS
 - **Estimate:** 1.5h
 - **Dependencies:** DB-004
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -705,8 +705,8 @@ Buat prisma/seed.ts (dijalankan `pnpm db:seed`, harus idempoten memakai upsert).
 
 **Acceptance Criteria:**
 
-- [ ] `pnpm db:seed` dijalankan dua kali tanpa error dan tanpa data ganda.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] `pnpm db:seed` dijalankan dua kali tanpa error dan tanpa data ganda.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
