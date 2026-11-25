@@ -24,11 +24,12 @@ Platform rental motor online berbasis web untuk wilayah Yogyakarta dengan sistem
    ```
 3. Siapkan environment file:
    ```bash
-   cp .env.example .env
+   cp .env.example .env.local
    ```
-   Sesuaikan `DATABASE_URL` dan konfigurasi environment lainnya.
+   Sesuaikan `DATABASE_URL` (format Neon connection pooling atau PostgreSQL langsung) dan konfigurasi environment lainnya.
 4. Generate Prisma Client & jalankan migrasi database:
    ```bash
+   pnpm prisma generate
    pnpm db:migrate
    ```
 5. Jalankan server pengembangan (development):
@@ -43,6 +44,151 @@ Platform rental motor online berbasis web untuk wilayah Yogyakarta dengan sistem
 - **Linting**: `pnpm lint`
 - **Unit & Integration Test**: `pnpm test`
 - **Production Build**: `pnpm build` (atau `pnpm next build --webpack` untuk lingkungan bundling spesifik)
+
+---
+
+## 🗄️ Database & Migrasi
+
+Bagian ini menjelaskan arsitektur constraint database anti double-booking, alur migrasi aman, dan panduan bagi developer agar tidak merusak _generated column_ serta _exclusion constraint_.
+
+### 1. Kolom `periode` & Constraint `EXCLUDE` (Migrasi SQL Kustom)
+
+Sistem rental motor ini menjamin **zero double-booking** di layer database PostgreSQL menggunakan:
+
+- Ekstensi `btree_gist` (memungkinkan kombinasi tipe skalar `TEXT` dengan tipe rentang pada indeks GiST).
+- Kolom generated `periode` berformat `tstzrange`:
+  ```sql
+  "periode" tstzrange GENERATED ALWAYS AS (tstzrange("mulai", "bufferSampai", '[)')) STORED
+  ```
+  Rentang bersifat _half-open_ `[)` (inklusif pada `mulai`, eksklusif pada `bufferSampai`).
+- Constraint `no_overlap_bookings`:
+  ```sql
+  ALTER TABLE "Booking" ADD CONSTRAINT "no_overlap_bookings" EXCLUDE USING gist (
+      "unitId" WITH =,
+      "periode" WITH &&
+  ) WHERE ("status" IN ('PENDING', 'CONFIRMED', 'ACTIVE', 'RETURNED', 'LATE'));
+  ```
+- **Penting:** Fitur ini dikelola lewat migrasi SQL kustom (`prisma/migrations/20261123034112_add_booking_exclusion/migration.sql`), bukan dibuat otomatis oleh Prisma.
+- Di dalam `prisma/schema.prisma`, kolom ini dideklarasikan sebagai:
+  ```prisma
+  periode Unsupported("tstzrange")?
+  ```
+  Tipe `Unsupported` memberi tahu Prisma bahwa kolom ini ada di database sehingga Prisma **tidak menganggapnya sebagai _drift_** dan tidak mencoba menghapusnya saat eksekusi migrasi.
+
+---
+
+### 2. Larangan Regenerate / Reset Sembarangan & Penanganan _Drift_ (Catatan N2)
+
+> [!CAUTION]
+> **JANGAN PERNAH** menghapus folder migrasi, membuat ulang migrasi dari nol, atau menjalankan `pnpm prisma migrate reset` di environment bersama/produksi tanpa memastikan migrasi kustom ikut terpasang kembali.
+
+#### Mengapa Berbahaya?
+
+Prisma CLI tidak memahami sintaks deklaratif PostgreSQL tingkat lanjut seperti `EXCLUDE USING gist` dan `GENERATED ALWAYS AS (...)`. Jika riwayat migrasi di-reset atau di-generate ulang secara otomatis oleh Prisma tanpa menyertakan SQL kustom:
+
+1. Kolom `periode` atau constraint `no_overlap_bookings` akan **hilang diam-diam** (Catatan Temuan `N2`).
+2. Database kehilangan proteksi anti double-booking di level engine PostgreSQL, membuka celah _race condition_.
+
+#### Cara Menangani _Drift_ jika Terjadi
+
+Jika `pnpm prisma migrate dev` atau `pnpm prisma migrate status` melaporkan adanya _drift_:
+
+1. **Jangan pilih opsi reset otomatis** yang menghapus schema database.
+2. Periksa apakah `schema.prisma` masih memiliki:
+   ```prisma
+   periode Unsupported("tstzrange")?
+   ```
+3. Cek apakah constraint `no_overlap_bookings` masih terdaftar di PostgreSQL:
+   ```sql
+   SELECT conname, contype, pg_get_constraintdef(oid)
+   FROM pg_constraint
+   WHERE conrelid = '"Booking"'::regclass AND conname = 'no_overlap_bookings';
+   ```
+4. Jika constraint hilang karena migrasi lain yang tidak sengaja menghapusnya, pasang kembali melalui migrasi baru (`--create-only`) yang memanggil `ALTER TABLE "Booking" ADD CONSTRAINT "no_overlap_bookings" ...`.
+
+---
+
+### 3. Alur Setup dari Database Kosong & Cara Menambah Migrasi Baru
+
+#### A. Setup Awal dari Database Kosong (Developer Baru / CI)
+
+Untuk menginisialisasi database baru hingga seluruh constraint aktif:
+
+```bash
+# 1. Pastikan ekstensi dan tabel dibuat sesuai seluruh riwayat migrasi yang ada
+pnpm prisma migrate dev
+# (atau gunakan `pnpm prisma migrate deploy` di lingkungan CI/CD / Production)
+
+# 2. Generate Prisma Client
+pnpm prisma generate
+
+# 3. Verifikasi status migrasi
+pnpm prisma migrate status
+```
+
+_Catatan:_ `pnpm prisma migrate status` harus menghasilkan `Database schema is up to date!`.
+
+#### B. Alur Aman Menambah Migrasi Baru
+
+Jika Anda perlu mengubah `prisma/schema.prisma` (misal menambah model atau kolom baru):
+
+1. **Gunakan opsi `--create-only`:**
+   ```bash
+   pnpm prisma migrate dev --create-only --name nama_perubahan
+   ```
+2. **Review file SQL hasil generate:**
+   Buka file `prisma/migrations/<timestamp>_nama_perubahan/migration.sql`.
+   - Pastikan **TIDAK ADA** baris `DROP COLUMN "periode"` atau penghapusan constraint `no_overlap_bookings`.
+   - Pastikan tipe kolom `DateTime` baru menggunakan `TIMESTAMPTZ(3)`.
+3. **Terapkan migrasi ke database:**
+   ```bash
+   pnpm prisma migrate dev
+   ```
+4. **Validasi ulang:**
+   Jalankan `pnpm prisma migrate status` untuk memastikan tidak ada _drift_ yang tersisa.
+
+---
+
+### 4. Verifikasi Status Database & Constraint (`pnpm db:check`)
+
+Untuk memastikan integritas database:
+
+- **Verifikasi Status Migrasi:**
+  ```bash
+  pnpm prisma migrate status
+  ```
+- **Verifikasi Constraint `no_overlap_bookings` & Kolom `periode`:**
+  Proyek menyediakan/mempersiapkan script verifikasi otomatis `pnpm db:check` (diimplementasikan pada task `DB-007` melalui `scripts/check-db-constraints.ts`) yang memeriksa keberadaan constraint tipe `'x'` (_exclusion_) pada tabel `"Booking"`. Skrip ini dijalankan pada alur CI/CD dan pre-deploy agar build gagal jika constraint hilang.
+
+  _Verifikasi manual via SQL query:_
+
+  ```sql
+  -- Memeriksa constraint EXCLUDE
+  SELECT conname, contype::text, pg_get_constraintdef(oid) AS def
+  FROM pg_constraint
+  WHERE conrelid = '"Booking"'::regclass AND conname = 'no_overlap_bookings';
+
+  -- Memeriksa kolom generated periode
+  SELECT column_name, data_type, is_generated, generation_expression
+  FROM information_schema.columns
+  WHERE table_name = 'Booking' AND column_name = 'periode';
+  ```
+
+  Nilai yang diharapkan: `contype = 'x'` dan `is_generated = 'ALWAYS'`.
+
+---
+
+### 5. Alasan Wajib Menggunakan `timestamptz` (`@db.Timestamptz(3)`)
+
+Semua kolom `DateTime` di schema Prisma wajib dideklarasikan dengan atribut `@db.Timestamptz(3)` (Catatan Temuan `N12`), karena:
+
+1. **Ketentuan PostgreSQL Generated Column (_Immutability_):**
+   Fungsi pembentuk rentang waktu `tstzrange(mulai, bufferSampai)` membutuhkan input bertipe `timestamptz`. Jika kolom dibuat dengan tipe default Prisma (`timestamp` tanpa zona waktu), konversi implisit ke `timestamptz` bergantung pada parameter session `TimeZone` database, sehingga fungsi tersebut **tidak bersifat _immutable_** dan PostgreSQL akan menolak pembuatan kolom dengan error:
+   ```text
+   generation expression is not immutable
+   ```
+2. **Pencegahan Ambiguitas Zona Waktu:**
+   Aplikasi berjalan di berbagai platform (Vercel, container Docker, lokal) yang mungkin memiliki default timezone sistem berbeda. Dengan `timestamptz(3)`, PostgreSQL selalu menyimpan waktu dalam epoch UTC secara presisi (milidetik) dan independen dari zona waktu lokal server aplikasi. Konversi ke WIB (Asia/Jakarta, UTC+7) hanya dilakukan pada layer tampilan/antarmuka.
 
 ---
 

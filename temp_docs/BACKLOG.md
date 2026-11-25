@@ -673,7 +673,7 @@ ALTER TABLE "Booking" ADD CONSTRAINT "no_overlap_bookings" EXCLUDE USING gist ("
 - **Story:** US-1.2 — Prisma schema + migration ⚠️ KRITIS
 - **Estimate:** 1.5h
 - **Dependencies:** DB-003
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -681,7 +681,7 @@ Tambahkan bagian "Database & Migrasi" di README.md yang menjelaskan: (1) constra
 
 **Acceptance Criteria:**
 
-- [ ] Developer baru bisa mengikuti README dari database kosong sampai constraint aktif.
+- [x] Developer baru bisa mengikuti README dari database kosong sampai constraint aktif.
 
 ---
 
