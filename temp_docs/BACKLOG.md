@@ -624,7 +624,7 @@ Buat prisma/schema.prisma dari PRD Section 4.1 (generator, datasource, enum Role
 - **Story:** US-1.2 — Prisma schema + migration ⚠️ KRITIS
 - **Estimate:** 1.5h
 - **Dependencies:** DB-001
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -634,7 +634,7 @@ Jalankan `pnpm prisma migrate dev --name init` terhadap database development, la
 
 **Acceptance Criteria:**
 
-- [ ] `pnpm prisma migrate status` menyatakan database up to date.
+- [x] `pnpm prisma migrate status` menyatakan database up to date.
 
 ---
 
@@ -645,7 +645,7 @@ Jalankan `pnpm prisma migrate dev --name init` terhadap database development, la
 - **Story:** US-1.2 — Prisma schema + migration ⚠️ KRITIS
 - **Estimate:** 1.5h
 - **Dependencies:** DB-002
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -662,7 +662,7 @@ ALTER TABLE "Booking" ADD CONSTRAINT "no_overlap_bookings" EXCLUDE USING gist ("
 
 **Acceptance Criteria:**
 
-- [ ] Constraint no_overlap_bookings ada di pg_constraint dan tidak ada drift.
+- [x] Constraint no_overlap_bookings ada di pg_constraint dan tidak ada drift.
 
 ---
 
