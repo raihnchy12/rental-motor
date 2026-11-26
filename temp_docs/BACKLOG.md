@@ -746,7 +746,7 @@ Buat tests/integration/booking-exclusion.test.ts memakai @testcontainers/postgre
 - **Story:** US-1.2 — Prisma schema + migration ⚠️ KRITIS
 - **Estimate:** 1.5h
 - **Dependencies:** DB-006
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -756,8 +756,8 @@ Buat scripts/check-db-constraints.ts (script `pnpm db:check`): koneksi ke DATABA
 
 **Acceptance Criteria:**
 
-- [ ] Menghapus constraint secara manual membuat script dan CI gagal.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Menghapus constraint secara manual membuat script dan CI gagal.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ## Verifikasi Constraint Database Pasca-Deploy
 
