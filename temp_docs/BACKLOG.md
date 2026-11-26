@@ -717,7 +717,7 @@ Buat prisma/seed.ts (dijalankan `pnpm db:seed`, harus idempoten memakai upsert).
 - **Story:** US-1.2 — Prisma schema + migration ⚠️ KRITIS
 - **Estimate:** 1.5h
 - **Dependencies:** DB-005
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -734,8 +734,8 @@ Buat tests/integration/booking-exclusion.test.ts memakai @testcontainers/postgre
 
 **Acceptance Criteria:**
 
-- [ ] Semua kasus hijau dan test menampilkan bentuk error asli (log kode error Prisma) untuk dipakai di US-3.4.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Semua kasus hijau dan test menampilkan bentuk error asli (log kode error Prisma) untuk dipakai di US-3.4.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 

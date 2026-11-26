@@ -1,6 +1,9 @@
 allowBuilds:
   "@prisma/engines": true
+  cpu-features: true
   esbuild: false
   prisma: true
+  protobufjs: true
   sharp: false
+  ssh2: true
   unrs-resolver: false

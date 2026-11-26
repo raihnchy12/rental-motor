@@ -46,6 +46,7 @@
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@tailwindcss/turbopack": "4.3.3",
+    "@testcontainers/postgresql": "^12.2.2",
     "@types/bcryptjs": "^3.0.0",
     "@types/node": "^20",
     "@types/pg": "^8.23.1",
@@ -60,6 +61,7 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "prisma": "^7.10.1",
     "tailwindcss": "4.3.3",
+    "testcontainers": "^12.2.2",
     "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^5.1.0"
