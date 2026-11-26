@@ -775,7 +775,7 @@ DATABASE_URL="<PRODUCTION_DATABASE_URL>" pnpm db:check
 - **Story:** US-1.2 — Prisma schema + migration ⚠️ KRITIS
 - **Estimate:** 1h
 - **Dependencies:** DB-007
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -783,8 +783,8 @@ Verifikasi race condition: tulis/jalankan tes yang memanggil 20 insert Booking p
 
 **Acceptance Criteria:**
 
-- [ ] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
-- [ ] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
+- [x] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
+- [x] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
 
 ---
 
