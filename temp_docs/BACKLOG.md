@@ -795,7 +795,7 @@ Verifikasi race condition: tulis/jalankan tes yang memanggil 20 insert Booking p
 - **Story:** US-1.2 — Prisma schema + migration ⚠️ KRITIS
 - **Estimate:** 1h
 - **Dependencies:** DB-008
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -803,8 +803,15 @@ Verifikasi dari nol: buat database kosong, jalankan `pnpm db:deploy` lalu `pnpm 
 
 **Acceptance Criteria:**
 
-- [ ] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
-- [ ] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
+- [x] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
+- [x] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
+
+- **Hasil Verifikasi (DB-009):**
+  - **Migrasi dari database kosong:** `pnpm db:deploy` pada database kosong (`app_db009_empty` di `postgres:16`, port `5434`) berhasil menerapkan `20261123025859_init` dan `20261123034112_add_booking_exclusion`.
+  - **Pengecekan constraint & schema:** `pnpm db:check` lulus (`exit code 0`, kolom `periode` dan exclusion constraint `no_overlap_bookings` terverifikasi pada tabel `Booking`), dan `pnpm prisma migrate status` melaporkan `Database schema is up to date!`.
+  - **Temuan `prisma migrate dev`:** Saat `pnpm prisma migrate dev` dijalankan, Prisma memunculkan prompt migrasi baru karena `prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --script` mendeteksi `ALTER TABLE "Booking" ALTER COLUMN "periode" DROP DEFAULT;`. Hal ini terjadi karena di SQL migrasi kustom kolom `"periode"` dibuat sebagai `GENERATED ALWAYS AS ... STORED`, sedangkan di `prisma/schema.prisma` dideklarasikan sebagai `Unsupported("tstzrange")?`.
+  - **Dampak & mitigasi:** Membiarkan atau menjalankan `ALTER COLUMN "periode" DROP DEFAULT;` pada kolom *generated* berisiko mengganggu alur migrasi kustom. Gunakan `pnpm db:deploy` untuk deployment/migrasi; jika membuat migrasi baru di masa depan, gunakan `--create-only`, periksa `migration.sql`, dan hapus baris `ALTER TABLE "Booking" ALTER COLUMN "periode" DROP DEFAULT;` jika muncul sebelum diterapkan.
+  - **Cleanup:** Container uji `pg-db009-test` telah dihapus dan working tree dipastikan bersih tanpa file migrasi tambahan.
 
 ---
 
