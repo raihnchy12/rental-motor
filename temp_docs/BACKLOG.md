@@ -759,6 +759,13 @@ Buat scripts/check-db-constraints.ts (script `pnpm db:check`): koneksi ke DATABA
 - [ ] Menghapus constraint secara manual membuat script dan CI gagal.
 - [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
+## Verifikasi Constraint Database Pasca-Deploy
+
+Setelah menjalankan migrasi database pada lingkungan produksi (`pnpm prisma migrate deploy`), jalankan perintah berikut untuk memastikan kolom `periode` dan exclusion constraint `no_overlap_bookings` tersedia pada tabel `"Booking"`:
+
+```bash
+DATABASE_URL="<PRODUCTION_DATABASE_URL>" pnpm db:check
+
 ---
 
 #### DB-008 — Verifikasi: Insert paralel pada slot yang sama: tepat satu berhasil
@@ -4397,3 +4404,4 @@ Tabel berikut memastikan seluruh requirement MVP dari PRD ter-cover oleh task pa
 - Aturan buffer saat check-out dirinci menjadi lima kasus: pulang lebih awal, tepat waktu, telat dalam grace, telat melewati grace, dan telat sampai buffer habis. `bufferSampai` tidak pernah diperpanjang saat telat, sehingga check-out tidak pernah gagal karena constraint EXCLUDE.
 - Denda dihitung per blok menit (bukan tier harian).
 - Berubah di: Section 4 Rule 3 dan 4, Section 9 N11, CHK-003, CHK-006.
+```
