@@ -32,6 +32,10 @@ const serverEnvSchema = z.object({
   SENTRY_DSN: z.string().url().optional().or(z.literal("")),
   TURNSTILE_SECRET_KEY: z.string().min(1).optional().or(z.literal("")),
 
+  // Rate Limiting (Upstash Redis) - Opsional, fallback ke in-memory Map jika tidak diisi
+  UPSTASH_REDIS_REST_URL: z.string().url().optional().or(z.literal("")),
+  UPSTASH_REDIS_REST_TOKEN: z.string().min(1).optional().or(z.literal("")),
+
   // Build-time vars (tidak divalidasi strict, hanya untuk type-safe access)
   SENTRY_ORG: z.string().optional().or(z.literal("")),
   SENTRY_PROJECT: z.string().optional().or(z.literal("")),
@@ -62,6 +66,8 @@ const _mergedEnv = {
   RESEND_API_KEY: process.env.RESEND_API_KEY,
   EMAIL_FROM: process.env.EMAIL_FROM,
   SENTRY_DSN: process.env.SENTRY_DSN,
+  UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL,
+  UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN,
   SENTRY_ORG: process.env.SENTRY_ORG,
   SENTRY_PROJECT: process.env.SENTRY_PROJECT,
   SENTRY_AUTH_TOKEN: process.env.SENTRY_AUTH_TOKEN,

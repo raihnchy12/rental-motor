@@ -6,7 +6,24 @@ import { BookingStatus, Prisma, PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
 
-describe("Booking Race Condition Verification (DB-008)", () => {
+/**
+ * Deteksi apakah Docker daemon tersedia.
+ * Testcontainers membutuhkan Docker untuk start container PostgreSQL.
+ * Kalau Docker tidak tersedia (mis. Windows tanpa Docker Desktop),
+ * integration test akan di-skip, bukan fail.
+ */
+function isDockerAvailable(): boolean {
+  try {
+    execSync("docker info", { stdio: "ignore", timeout: 3000 });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const HAS_DOCKER = isDockerAvailable();
+
+describe.skipIf(!HAS_DOCKER)("Booking Race Condition Verification (DB-008)", () => {
   let container: StartedPostgreSqlContainer;
   let pool: Pool;
   let prisma: PrismaClient;
