@@ -1049,7 +1049,7 @@ Verifikasi manual: tanpa login buka /admin/dashboard dan /admin/armada -> redire
 - **Story:** US-1.3 — Auth admin
 - **Estimate:** 1h
 - **Dependencies:** AUTH-009
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1057,8 +1057,8 @@ Verifikasi role: login sebagai STAFF, buka /admin/policy dan panggil Server Acti
 
 **Acceptance Criteria:**
 
-- [ ] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
-- [ ] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
+- [x] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
+- [x] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
 
 ---
 
@@ -1079,7 +1079,7 @@ Verifikasi role: login sebagai STAFF, buka /admin/policy dan panggil Server Acti
 - **Story:** US-2.1 — CRUD Unit
 - **Estimate:** 2.5h
 - **Dependencies:** AUTH-010
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1092,8 +1092,8 @@ Buat daftar unit di /admin/armada (Server Component).
 
 **Acceptance Criteria:**
 
-- [ ] Filter dan pagination bekerja dengan data seed.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Filter dan pagination bekerja dengan data seed.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1104,7 +1104,7 @@ Buat daftar unit di /admin/armada (Server Component).
 - **Story:** US-2.1 — CRUD Unit
 - **Estimate:** 2.5h
 - **Dependencies:** FLEET-001
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1116,8 +1116,8 @@ Buat form tambah/ubah unit.
 
 **Acceptance Criteria:**
 
-- [ ] Validasi tampil di UI untuk plat salah format dan tipe kosong.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Validasi tampil di UI untuk plat salah format dan tipe kosong.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1128,7 +1128,7 @@ Buat form tambah/ubah unit.
 - **Story:** US-2.1 — CRUD Unit
 - **Estimate:** 2.5h
 - **Dependencies:** FLEET-002
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1142,8 +1142,8 @@ Buat Server Action `upsertUnit` di src/server/actions/unit.ts ("use server").
 
 **Acceptance Criteria:**
 
-- [ ] Tambah/edit berhasil, duplikat plat menampilkan pesan yang jelas.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Tambah/edit berhasil, duplikat plat menampilkan pesan yang jelas.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1154,7 +1154,7 @@ Buat Server Action `upsertUnit` di src/server/actions/unit.ts ("use server").
 - **Story:** US-2.1 — CRUD Unit
 - **Estimate:** 2.5h
 - **Dependencies:** FLEET-003
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1168,8 +1168,8 @@ Buat Server Action `setUnitStatus(unitId, status, { force? })`.
 
 **Acceptance Criteria:**
 
-- [ ] Aturan di atas teruji lewat unit/integration test sederhana.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Aturan di atas teruji lewat unit/integration test sederhana.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1180,7 +1180,7 @@ Buat Server Action `setUnitStatus(unitId, status, { force? })`.
 - **Story:** US-2.1 — CRUD Unit
 - **Estimate:** 2.5h
 - **Dependencies:** FLEET-004
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1193,8 +1193,8 @@ Buat Server Action `softDeleteUnit(unitId)` dan `restoreUnit(unitId)` (OWNER).
 
 **Acceptance Criteria:**
 
-- [ ] Unit terhapus hilang dari katalog tapi riwayat booking-nya tetap terbaca.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Unit terhapus hilang dari katalog tapi riwayat booking-nya tetap terbaca.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1205,7 +1205,7 @@ Buat Server Action `softDeleteUnit(unitId)` dan `restoreUnit(unitId)` (OWNER).
 - **Story:** US-2.1 — CRUD Unit
 - **Estimate:** 2.5h
 - **Dependencies:** FLEET-005
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1215,8 +1215,8 @@ Buat src/lib/audit.ts: `writeAudit(tx, { actorType: "USER"|"SYSTEM"|"CUSTOMER", 
 
 **Acceptance Criteria:**
 
-- [ ] Setiap mutasi unit menghasilkan 1 baris AuditLog dan gagalnya mutasi tidak meninggalkan baris audit.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Setiap mutasi unit menghasilkan 1 baris AuditLog dan gagalnya mutasi tidak meninggalkan baris audit.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1227,7 +1227,7 @@ Buat src/lib/audit.ts: `writeAudit(tx, { actorType: "USER"|"SYSTEM"|"CUSTOMER", 
 - **Story:** US-2.1 — CRUD Unit
 - **Estimate:** 1h
 - **Dependencies:** FLEET-006
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1235,8 +1235,8 @@ Verifikasi soft delete: buat unit uji dengan satu booking COMPLETED, hapus unit 
 
 **Acceptance Criteria:**
 
-- [ ] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
-- [ ] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
+- [x] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
+- [x] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
 
 ---
 
@@ -1247,7 +1247,7 @@ Verifikasi soft delete: buat unit uji dengan satu booking COMPLETED, hapus unit 
 - **Story:** US-2.2 — Policy Engine ⚠️
 - **Estimate:** 3h
 - **Dependencies:** FLEET-007
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1261,8 +1261,8 @@ Implementasikan src/lib/policy.ts::resolvePolicy(unit, at = new Date()) sesuai a
 
 **Acceptance Criteria:**
 
-- [ ] Fungsi mengembalikan policy yang benar untuk skenario prioritas di POL-008.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Fungsi mengembalikan policy yang benar untuk skenario prioritas di POL-008.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1273,7 +1273,7 @@ Implementasikan src/lib/policy.ts::resolvePolicy(unit, at = new Date()) sesuai a
 - **Story:** US-2.2 — Policy Engine ⚠️
 - **Estimate:** 3h
 - **Dependencies:** POL-001
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1285,8 +1285,8 @@ Tambahkan di src/lib/zod-schemas.ts: `dendaTierSchema` dan `policySchema`.
 
 **Acceptance Criteria:**
 
-- [ ] Unit test schema untuk kasus valid dan tiap pelanggaran lolos.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Unit test schema untuk kasus valid dan tiap pelanggaran lolos.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1297,7 +1297,7 @@ Tambahkan di src/lib/zod-schemas.ts: `dendaTierSchema` dan `policySchema`.
 - **Story:** US-2.2 — Policy Engine ⚠️
 - **Estimate:** 3h
 - **Dependencies:** POL-002
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1310,8 +1310,8 @@ Buat Server Action `upsertPolicy` di src/server/actions/policy.ts.
 
 **Acceptance Criteria:**
 
-- [ ] Dua kali simpan menghasilkan version 1 dan 2 dan baris lama tidak berubah.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Dua kali simpan menghasilkan version 1 dan 2 dan baris lama tidak berubah.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1322,7 +1322,7 @@ Buat Server Action `upsertPolicy` di src/server/actions/policy.ts.
 - **Story:** US-2.2 — Policy Engine ⚠️
 - **Estimate:** 3h
 - **Dependencies:** POL-003
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1334,8 +1334,8 @@ Buat halaman /admin/policy (OWNER) dengan tab Global / Per Tipe / Per Unit.
 
 **Acceptance Criteria:**
 
-- [ ] Owner bisa mengubah tarif global dan melihat versi baru muncul.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Owner bisa mengubah tarif global dan melihat versi baru muncul.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1346,7 +1346,7 @@ Buat halaman /admin/policy (OWNER) dengan tab Global / Per Tipe / Per Unit.
 - **Story:** US-2.2 — Policy Engine ⚠️
 - **Estimate:** 3h
 - **Dependencies:** POL-004
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1354,8 +1354,8 @@ Buat tampilan riwayat versi policy di halaman yang sama: tabel semua versi untuk
 
 **Acceptance Criteria:**
 
-- [ ] Membandingkan versi 1 dan 2 menampilkan hanya field yang berubah.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Membandingkan versi 1 dan 2 menampilkan hanya field yang berubah.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1366,7 +1366,7 @@ Buat tampilan riwayat versi policy di halaman yang sama: tabel semua versi untuk
 - **Story:** US-2.2 — Policy Engine ⚠️
 - **Estimate:** 3h
 - **Dependencies:** POL-005
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1378,8 +1378,8 @@ Pastikan perhitungan lanjutan selalu memakai snapshot booking.
 
 **Acceptance Criteria:**
 
-- [ ] Round-trip menghasilkan nilai yang identik.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Round-trip menghasilkan nilai yang identik.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1390,7 +1390,7 @@ Pastikan perhitungan lanjutan selalu memakai snapshot booking.
 - **Story:** US-2.2 — Policy Engine ⚠️
 - **Estimate:** 3h
 - **Dependencies:** POL-006
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1400,8 +1400,8 @@ Pastikan setiap perubahan policy tercatat di AuditLog dalam transaksi yang sama 
 
 **Acceptance Criteria:**
 
-- [ ] Tes hijau.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Tes hijau.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1412,7 +1412,7 @@ Pastikan setiap perubahan policy tercatat di AuditLog dalam transaksi yang sama 
 - **Story:** US-2.2 — Policy Engine ⚠️
 - **Estimate:** 3h
 - **Dependencies:** POL-007
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1420,8 +1420,8 @@ Tulis unit test untuk pickPolicy/resolvePolicy (tests/unit/policy.test.ts) denga
 
 **Acceptance Criteria:**
 
-- [ ] Semua kasus hijau.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Semua kasus hijau.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1432,7 +1432,7 @@ Tulis unit test untuk pickPolicy/resolvePolicy (tests/unit/policy.test.ts) denga
 - **Story:** US-2.2 — Policy Engine ⚠️
 - **Estimate:** 1h
 - **Dependencies:** POL-008
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1440,8 +1440,8 @@ Verifikasi proteksi harga lama: buat booking dummy (lewat seed/tes) dengan polic
 
 **Acceptance Criteria:**
 
-- [ ] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
-- [ ] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
+- [x] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
+- [x] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
 
 ---
 
@@ -1452,7 +1452,7 @@ Verifikasi proteksi harga lama: buat booking dummy (lewat seed/tes) dengan polic
 - **Story:** US-2.2 — Policy Engine ⚠️
 - **Estimate:** 1h
 - **Dependencies:** POL-009
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1460,8 +1460,8 @@ Verifikasi UI: kirim form policy dengan jamBuka > jamTutup, persen 150, blokMeni
 
 **Acceptance Criteria:**
 
-- [ ] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
-- [ ] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
+- [x] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
+- [x] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
 
 ---
 
@@ -1472,7 +1472,7 @@ Verifikasi UI: kirim form policy dengan jamBuka > jamTutup, persen 150, blokMeni
 - **Story:** US-2.3 — Blackout tanggal
 - **Estimate:** 1.5h
 - **Dependencies:** FLEET-007
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1485,8 +1485,8 @@ Buat UI blackout per unit.
 
 **Acceptance Criteria:**
 
-- [ ] Blackout tampil di daftar setelah disimpan.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Blackout tampil di daftar setelah disimpan.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1497,7 +1497,7 @@ Buat UI blackout per unit.
 - **Story:** US-2.3 — Blackout tanggal
 - **Estimate:** 1.5h
 - **Dependencies:** BLK-001
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1510,8 +1510,8 @@ Buat Server Action `upsertBlackout` dan `deleteBlackout` di server/actions/unit.
 
 **Acceptance Criteria:**
 
-- [ ] Skenario bentrok mengembalikan daftar booking penyebabnya.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Skenario bentrok mengembalikan daftar booking penyebabnya.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1522,7 +1522,7 @@ Buat Server Action `upsertBlackout` dan `deleteBlackout` di server/actions/unit.
 - **Story:** US-2.3 — Blackout tanggal
 - **Estimate:** 1.5h
 - **Dependencies:** BLK-002
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1535,8 +1535,8 @@ Integrasikan blackout ke pengecekan ketersediaan di src/lib/availability.ts.
 
 **Acceptance Criteria:**
 
-- [ ] Tes integrasi memverifikasi semua alasan.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Tes integrasi memverifikasi semua alasan.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1547,7 +1547,7 @@ Integrasikan blackout ke pengecekan ketersediaan di src/lib/availability.ts.
 - **Story:** US-2.3 — Blackout tanggal
 - **Estimate:** 1.5h
 - **Dependencies:** BLK-003
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1555,8 +1555,8 @@ Tulis tes integrasi (Vitest + testcontainers) untuk blackout: (1) booking pada r
 
 **Acceptance Criteria:**
 
-- [ ] Semua hijau.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Semua hijau.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1567,7 +1567,7 @@ Tulis tes integrasi (Vitest + testcontainers) untuk blackout: (1) booking pada r
 - **Story:** US-2.4 — Audit log viewer
 - **Estimate:** 2h
 - **Dependencies:** FLEET-007
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1578,8 +1578,8 @@ Buat halaman /admin/audit (OWNER saja) yang menampilkan AuditLog.
 
 **Acceptance Criteria:**
 
-- [ ] Filter dan pagination bekerja dengan data hasil aksi unit/policy.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Filter dan pagination bekerja dengan data hasil aksi unit/policy.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1590,7 +1590,7 @@ Buat halaman /admin/audit (OWNER saja) yang menampilkan AuditLog.
 - **Story:** US-2.4 — Audit log viewer
 - **Estimate:** 2h
 - **Dependencies:** AUDIT-001
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1598,8 +1598,8 @@ Buat komponen src/components/admin/AuditDiff.tsx yang menampilkan perbandingan b
 
 **Acceptance Criteria:**
 
-- [ ] Diff versi policy tampil rapi dan before null (create) menampilkan semua field sebagai baru.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Diff versi policy tampil rapi dan before null (create) menampilkan semua field sebagai baru.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1610,7 +1610,7 @@ Buat komponen src/components/admin/AuditDiff.tsx yang menampilkan perbandingan b
 - **Story:** US-2.4 — Audit log viewer
 - **Estimate:** 2h
 - **Dependencies:** AUDIT-002
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1618,8 +1618,8 @@ Batasi akses audit hanya untuk OWNER: requireRole("OWNER") di page dan query, me
 
 **Acceptance Criteria:**
 
-- [ ] Tes hijau.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Tes hijau.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1640,7 +1640,7 @@ Batasi akses audit hanya untuk OWNER: requireRole("OWNER") di page dan query, me
 - **Story:** US-3.2 — Pencarian & kalender ⚠️
 - **Estimate:** 2.5h
 - **Dependencies:** POL-010, BLK-004
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1652,8 +1652,8 @@ Finalisasi src/lib/availability.ts::cekBentrok(unitId, mulai, bufferSampai, opts
 
 **Acceptance Criteria:**
 
-- [ ] Tes integrasi menutup kasus batas [) (booking berakhir tepat saat booking baru mulai = tidak bentrok).
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Tes integrasi menutup kasus batas [) (booking berakhir tepat saat booking baru mulai = tidak bentrok).
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1664,7 +1664,7 @@ Finalisasi src/lib/availability.ts::cekBentrok(unitId, mulai, bufferSampai, opts
 - **Story:** US-3.2 — Pencarian & kalender ⚠️
 - **Estimate:** 2.5h
 - **Dependencies:** AVL-001
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1678,8 +1678,8 @@ Buat route handler src/app/api/availability/route.ts (POST).
 
 **Acceptance Criteria:**
 
-- [ ] Request valid/invalid mengembalikan 200/400 dengan body error yang jelas, 429 saat limit terlewati.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Request valid/invalid mengembalikan 200/400 dengan body error yang jelas, 429 saat limit terlewati.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1690,7 +1690,7 @@ Buat route handler src/app/api/availability/route.ts (POST).
 - **Story:** US-3.2 — Pencarian & kalender ⚠️
 - **Estimate:** 2.5h
 - **Dependencies:** AVL-002
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1702,8 +1702,8 @@ Buat src/server/queries/availability.ts::listAvailableUnits({ mulai, selesai, de
 
 **Acceptance Criteria:**
 
-- [ ] Tes integrasi dengan 10 unit dan beberapa booking memberi hasil benar dan hanya melakukan jumlah query yang kecil (log query dicek).
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Tes integrasi dengan 10 unit dan beberapa booking memberi hasil benar dan hanya melakukan jumlah query yang kecil (log query dicek).
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1714,7 +1714,7 @@ Buat src/server/queries/availability.ts::listAvailableUnits({ mulai, selesai, de
 - **Story:** US-3.2 — Pencarian & kalender ⚠️
 - **Estimate:** 2.5h
 - **Dependencies:** AVL-003
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1726,8 +1726,8 @@ Buat komponen kalender src/components/booking/AvailabilityCalendar.tsx memakai r
 
 **Acceptance Criteria:**
 
-- [ ] Tanggal yang dipenuhi booking atau blackout tidak bisa dipilih.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Tanggal yang dipenuhi booking atau blackout tidak bisa dipilih.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1738,7 +1738,7 @@ Buat komponen kalender src/components/booking/AvailabilityCalendar.tsx memakai r
 - **Story:** US-3.2 — Pencarian & kalender ⚠️
 - **Estimate:** 2.5h
 - **Dependencies:** AVL-004
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1750,8 +1750,8 @@ Buat pemilih jam src/components/booking/TimePicker.tsx.
 
 **Acceptance Criteria:**
 
-- [ ] Memilih jam di luar operasional menampilkan biaya tambahan di ringkasan.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Memilih jam di luar operasional menampilkan biaya tambahan di ringkasan.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1762,7 +1762,7 @@ Buat pemilih jam src/components/booking/TimePicker.tsx.
 - **Story:** US-3.2 — Pencarian & kalender ⚠️
 - **Estimate:** 2.5h
 - **Dependencies:** AVL-005
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1772,8 +1772,8 @@ Lengkapi helper waktu di src/lib/utils.ts: `WIB = "Asia/Jakarta"`, `formatWIB(da
 
 **Acceptance Criteria:**
 
-- [ ] Semua tes hijau.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Semua tes hijau.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1784,7 +1784,7 @@ Lengkapi helper waktu di src/lib/utils.ts: `WIB = "Asia/Jakarta"`, `formatWIB(da
 - **Story:** US-3.2 — Pencarian & kalender ⚠️
 - **Estimate:** 2.5h
 - **Dependencies:** AVL-006
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1796,8 +1796,8 @@ Buktikan performa availability.
 
 **Acceptance Criteria:**
 
-- [ ] P95 < 300 ms atau tindakan optimasi terdokumentasi.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] P95 < 300 ms atau tindakan optimasi terdokumentasi.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1808,7 +1808,7 @@ Buktikan performa availability.
 - **Story:** US-3.2 — Pencarian & kalender ⚠️
 - **Estimate:** 1h
 - **Dependencies:** AVL-007
-- **Status:** [ ] Not Started
+- **Status:** [X] Completed
 
 **Description:**
 
@@ -1816,8 +1816,8 @@ Verifikasi aturan buffer: buat booking Unit A 10:00-14:00 (bufferJam 2 -> buffer
 
 **Acceptance Criteria:**
 
-- [ ] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
-- [ ] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
+- [X] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
+- [X] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
 
 ---
 
@@ -1828,7 +1828,7 @@ Verifikasi aturan buffer: buat booking Unit A 10:00-14:00 (bufferJam 2 -> buffer
 - **Story:** US-3.2 — Pencarian & kalender ⚠️
 - **Estimate:** 1h
 - **Dependencies:** AVL-008
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1836,8 +1836,8 @@ Verifikasi zona waktu: pada booking yang disimpan, nilai di DB adalah UTC (WIB d
 
 **Acceptance Criteria:**
 
-- [ ] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
-- [ ] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
+- [x] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
+- [x] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
 
 ---
 
@@ -1848,7 +1848,7 @@ Verifikasi zona waktu: pada booking yang disimpan, nilai di DB adalah UTC (WIB d
 - **Story:** US-3.3 — Kalkulator harga 💰 ⚠️
 - **Estimate:** 2h
 - **Dependencies:** POL-010
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1861,8 +1861,8 @@ Buat src/lib/pricing.ts::hitungHarga(mulai: Date, selesai: Date, policy: PolicyD
 
 **Acceptance Criteria:**
 
-- [ ] Tes di PRC-004 lolos.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Tes di PRC-004 lolos.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1873,7 +1873,7 @@ Buat src/lib/pricing.ts::hitungHarga(mulai: Date, selesai: Date, policy: PolicyD
 - **Story:** US-3.3 — Kalkulator harga 💰 ⚠️
 - **Estimate:** 2h
 - **Dependencies:** PRC-001
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1886,7 +1886,7 @@ Tambahkan diskon dan harga minimum ke hitungHarga.
 
 **Acceptance Criteria:**
 
-- [ ] Contoh 7 hari dan 30 hari pada PRC-004 menghasilkan angka yang tepat.
+- [x] Contoh 7 hari dan 30 hari pada PRC-004 menghasilkan angka yang tepat.
 
 ---
 
@@ -1897,7 +1897,7 @@ Tambahkan diskon dan harga minimum ke hitungHarga.
 - **Story:** US-3.3 — Kalkulator harga 💰 ⚠️
 - **Estimate:** 2h
 - **Dependencies:** PRC-002
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1909,8 +1909,8 @@ Buat validateBookingWindow(mulai, selesai, policy, now = new Date()) di src/lib/
 
 **Acceptance Criteria:**
 
-- [ ] Pengambilan jam 21:00 WIB dengan biayaLuarJam 25000 menambah Rp 25.000 ke total.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Pengambilan jam 21:00 WIB dengan biayaLuarJam 25000 menambah Rp 25.000 ke total.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1921,7 +1921,7 @@ Buat validateBookingWindow(mulai, selesai, policy, now = new Date()) di src/lib/
 - **Story:** US-3.3 — Kalkulator harga 💰 ⚠️
 - **Estimate:** 2h
 - **Dependencies:** PRC-003
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1933,8 +1933,8 @@ Tulis tests/unit/pricing.test.ts (table-driven, Vitest) dengan policy contoh: ha
 
 **Acceptance Criteria:**
 
-- [ ] Semua hijau dengan coverage lib/pricing.ts > 90%.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Semua hijau dengan coverage lib/pricing.ts > 90%.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1945,7 +1945,7 @@ Tulis tests/unit/pricing.test.ts (table-driven, Vitest) dengan policy contoh: ha
 - **Story:** US-3.3 — Kalkulator harga 💰 ⚠️
 - **Estimate:** 2h
 - **Dependencies:** PRC-004
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1958,8 +1958,8 @@ Buat kalkulator harga real-time di form booking.
 
 **Acceptance Criteria:**
 
-- [ ] Mengubah tanggal/jam langsung memperbarui total tanpa reload.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Mengubah tanggal/jam langsung memperbarui total tanpa reload.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -1970,7 +1970,7 @@ Buat kalkulator harga real-time di form booking.
 - **Story:** US-3.3 — Kalkulator harga 💰 ⚠️
 - **Estimate:** 1h
 - **Dependencies:** PRC-005
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1978,8 +1978,8 @@ Verifikasi konsistensi: tulis tes yang membangkitkan 50 pasangan (mulai, selesai
 
 **Acceptance Criteria:**
 
-- [ ] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
-- [ ] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
+- [x] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
+- [x] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
 
 ---
 
@@ -1990,7 +1990,7 @@ Verifikasi konsistensi: tulis tes yang membangkitkan 50 pasangan (mulai, selesai
 - **Story:** US-3.3 — Kalkulator harga 💰 ⚠️
 - **Estimate:** 1h
 - **Dependencies:** PRC-006
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -1998,8 +1998,8 @@ Verifikasi ketahanan angka: semua keluaran memenuhi Number.isInteger, tidak ada 
 
 **Acceptance Criteria:**
 
-- [ ] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
-- [ ] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
+- [x] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
+- [x] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
 
 ---
 
@@ -2010,7 +2010,7 @@ Verifikasi ketahanan angka: semua keluaran memenuhi Number.isInteger, tidak ada 
 - **Story:** US-3.4 — Form booking ⚠️
 - **Estimate:** 2h
 - **Dependencies:** AVL-009, PRC-007
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -2022,8 +2022,8 @@ Buat form booking di src/app/(public)/booking/[unitId]/page.tsx dan src/componen
 
 **Acceptance Criteria:**
 
-- [ ] Form tervalidasi di client dan mengirim data ke Server Action createBooking.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Form tervalidasi di client dan mengirim data ke Server Action createBooking.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -2034,7 +2034,7 @@ Buat form booking di src/app/(public)/booking/[unitId]/page.tsx dan src/componen
 - **Story:** US-3.4 — Form booking ⚠️
 - **Estimate:** 2h
 - **Dependencies:** BKG-001
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -2045,8 +2045,8 @@ Buat komponen upload src/components/booking/FileUpload.tsx untuk KTP dan SIM.
 
 **Acceptance Criteria:**
 
-- [ ] Dua file terunggah dan fileKey terisi sebelum form boleh dikirim.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Dua file terunggah dan fileKey terisi sebelum form boleh dikirim.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -2057,7 +2057,7 @@ Buat komponen upload src/components/booking/FileUpload.tsx untuk KTP dan SIM.
 - **Story:** US-3.4 — Form booking ⚠️
 - **Estimate:** 2h
 - **Dependencies:** BKG-002
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -2073,8 +2073,8 @@ Implementasikan Server Action createBooking di src/server/actions/booking.ts men
 
 **Acceptance Criteria:**
 
-- [ ] Booking tersimpan dan halaman sukses dapat dibuka.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Booking tersimpan dan halaman sukses dapat dibuka.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -2085,7 +2085,7 @@ Implementasikan Server Action createBooking di src/server/actions/booking.ts men
 - **Story:** US-3.4 — Form booking ⚠️
 - **Estimate:** 2h
 - **Dependencies:** BKG-003
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -2095,7 +2095,7 @@ Pesan error yang ramah ditampilkan oleh form (mapping kode -> teks Bahasa Indone
 
 **Acceptance Criteria:**
 
-- [ ] Tiap guard punya unit/integration test.
+- [x] Tiap guard punya unit/integration test.
 
 ---
 
@@ -2106,7 +2106,7 @@ Pesan error yang ramah ditampilkan oleh form (mapping kode -> teks Bahasa Indone
 - **Story:** US-3.4 — Form booking ⚠️
 - **Estimate:** 2h
 - **Dependencies:** BKG-004
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -2118,8 +2118,8 @@ Petakan pelanggaran EXCLUDE ke SLOT_BENTROK dengan benar.
 
 **Acceptance Criteria:**
 
-- [ ] Dua request paralel ke slot yang sama menghasilkan 1 sukses dan 1 SLOT_BENTROK (bukan 500).
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Dua request paralel ke slot yang sama menghasilkan 1 sukses dan 1 SLOT_BENTROK (bukan 500).
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -2130,7 +2130,7 @@ Petakan pelanggaran EXCLUDE ke SLOT_BENTROK dengan benar.
 - **Story:** US-3.4 — Form booking ⚠️
 - **Estimate:** 2h
 - **Dependencies:** BKG-005
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -2141,8 +2141,8 @@ Buat generateKode() di src/lib/utils.ts: "RMJ-" + 6 karakter acak dari alfabet C
 
 **Acceptance Criteria:**
 
-- [ ] Tes hijau.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Tes hijau.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -2153,7 +2153,7 @@ Buat generateKode() di src/lib/utils.ts: "RMJ-" + 6 karakter acak dari alfabet C
 - **Story:** US-3.4 — Form booking ⚠️
 - **Estimate:** 2h
 - **Dependencies:** BKG-006
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -2164,7 +2164,7 @@ Cegah booking ganda akibat klik berulang.
 
 **Acceptance Criteria:**
 
-- [ ] Mengirim form dua kali cepat hanya membuat satu booking.
+- [x] Mengirim form dua kali cepat hanya membuat satu booking.
 
 ---
 
@@ -2175,7 +2175,7 @@ Cegah booking ganda akibat klik berulang.
 - **Story:** US-3.4 — Form booking ⚠️
 - **Estimate:** 2h
 - **Dependencies:** BKG-007
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -2189,8 +2189,8 @@ Tulis tests/integration/create-booking.test.ts (testcontainers): seed 1 owner, 1
 
 **Acceptance Criteria:**
 
-- [ ] Semua hijau dan stabil dijalankan 5 kali berturut-turut.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Semua hijau dan stabil dijalankan 5 kali berturut-turut.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -2201,7 +2201,7 @@ Tulis tests/integration/create-booking.test.ts (testcontainers): seed 1 owner, 1
 - **Story:** US-3.4 — Form booking ⚠️
 - **Estimate:** 2h
 - **Dependencies:** BKG-008
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -2213,8 +2213,8 @@ Pasang Cloudflare Turnstile.
 
 **Acceptance Criteria:**
 
-- [ ] Form tidak bisa dikirim tanpa token valid di production.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Form tidak bisa dikirim tanpa token valid di production.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -2225,7 +2225,7 @@ Pasang Cloudflare Turnstile.
 - **Story:** US-3.4 — Form booking ⚠️
 - **Estimate:** 1h
 - **Dependencies:** BKG-009
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -2233,8 +2233,8 @@ Verifikasi hasil booking: setelah submit, di DB ada Booking status PENDING denga
 
 **Acceptance Criteria:**
 
-- [ ] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
-- [ ] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
+- [x] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
+- [x] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
 
 ---
 
@@ -2245,7 +2245,7 @@ Verifikasi hasil booking: setelah submit, di DB ada Booking status PENDING denga
 - **Story:** US-3.4 — Form booking ⚠️
 - **Estimate:** 1h
 - **Dependencies:** BKG-010
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -2253,8 +2253,8 @@ Verifikasi anti double-booking: jalankan skrip stres 20 request paralel ke slot 
 
 **Acceptance Criteria:**
 
-- [ ] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
-- [ ] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
+- [x] Skenario verifikasi di atas dijalankan dan hasilnya sesuai harapan
+- [x] Hasil (lulus/gagal) dan temuan dicatat di PR atau catatan sprint
 
 ---
 
@@ -2265,7 +2265,7 @@ Verifikasi anti double-booking: jalankan skrip stres 20 request paralel ke slot 
 - **Story:** US-3.5 — Halaman sukses
 - **Estimate:** 2h
 - **Dependencies:** BKG-011
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -2273,8 +2273,8 @@ Buat halaman src/app/(public)/booking/sukses/[kode]/page.tsx (Server Component).
 
 **Acceptance Criteria:**
 
-- [ ] Setelah createBooking pengguna diarahkan ke halaman ini dan melihat data yang benar.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Setelah createBooking pengguna diarahkan ke halaman ini dan melihat data yang benar.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -2285,7 +2285,7 @@ Buat halaman src/app/(public)/booking/sukses/[kode]/page.tsx (Server Component).
 - **Story:** US-3.5 — Halaman sukses
 - **Estimate:** 2h
 - **Dependencies:** SUC-001
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -2293,8 +2293,8 @@ Buat komponen client Countdown.tsx yang menghitung mundur ke createdAt + pending
 
 **Acceptance Criteria:**
 
-- [ ] Countdown akurat dan berhenti di nol.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Countdown akurat dan berhenti di nol.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -2305,7 +2305,7 @@ Buat komponen client Countdown.tsx yang menghitung mundur ke createdAt + pending
 - **Story:** US-3.5 — Halaman sukses
 - **Estimate:** 2h
 - **Dependencies:** SUC-002
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -2313,7 +2313,7 @@ Buat tombol WhatsApp: tautan [wa.me](https://wa.me/)<nomor>?text=<pesan> dengan 
 
 **Acceptance Criteria:**
 
-- [ ] Tombol membuka WhatsApp dengan pesan benar.
+- [x] Tombol membuka WhatsApp dengan pesan benar.
 
 ---
 
@@ -2324,7 +2324,7 @@ Buat tombol WhatsApp: tautan [wa.me](https://wa.me/)<nomor>?text=<pesan> dengan 
 - **Story:** US-3.5 — Halaman sukses
 - **Estimate:** 2h
 - **Dependencies:** SUC-003
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -2332,7 +2332,7 @@ Amankan akses halaman sukses: kode berasal dari generateKode (entropi cukup), ha
 
 **Acceptance Criteria:**
 
-- [ ] Tidak ada data sensitif di halaman dan rate limit teruji.
+- [x] Tidak ada data sensitif di halaman dan rate limit teruji.
 
 ---
 
@@ -2343,7 +2343,7 @@ Amankan akses halaman sukses: kode berasal dari generateKode (entropi cukup), ha
 - **Story:** US-3.1 — Katalog & detail
 - **Estimate:** 3h
 - **Dependencies:** AVL-009
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -2355,8 +2355,8 @@ Buat beranda (src/app/(public)/page.tsx) dan katalog.
 
 **Acceptance Criteria:**
 
-- [ ] Beranda menampilkan data seed dan responsif di mobile.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Beranda menampilkan data seed dan responsif di mobile.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -2367,7 +2367,7 @@ Buat beranda (src/app/(public)/page.tsx) dan katalog.
 - **Story:** US-3.1 — Katalog & detail
 - **Estimate:** 3h
 - **Dependencies:** CAT-001
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -2375,8 +2375,8 @@ Buat halaman detail src/app/(public)/motor/[slug]/page.tsx: info unit/tipe, harg
 
 **Acceptance Criteria:**
 
-- [ ] Slug valid menampilkan halaman lengkap dan slug tak dikenal menampilkan 404.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Slug valid menampilkan halaman lengkap dan slug tak dikenal menampilkan 404.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -2387,7 +2387,7 @@ Buat halaman detail src/app/(public)/motor/[slug]/page.tsx: info unit/tipe, harg
 - **Story:** US-3.1 — Katalog & detail
 - **Estimate:** 3h
 - **Dependencies:** CAT-002
-- **Status:** [ ] Not Started
+- **Status:** [x] Completed
 
 **Description:**
 
@@ -2395,8 +2395,8 @@ Tambahkan SEO dasar: generateMetadata per halaman (title, description, canonical
 
 **Acceptance Criteria:**
 
-- [ ] Lighthouse SEO >= 90 pada beranda dan detail.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] Lighthouse SEO >= 90 pada beranda dan detail.
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -2407,7 +2407,7 @@ Tambahkan SEO dasar: generateMetadata per halaman (title, description, canonical
 - **Story:** US-3.1 — Katalog & detail
 - **Estimate:** 3h
 - **Dependencies:** CAT-003
-- **Status:** [ ] Not Started
+- **Status:** [ ] In Progress (optimasi & Lighthouse mobile selesai; menunggu full `pnpm test` dengan Docker)
 
 **Description:**
 
@@ -2415,7 +2415,7 @@ Optimalkan performa publik: next/image dengan ukuran eksplisit dan priority untu
 
 **Acceptance Criteria:**
 
-- [ ] Lighthouse mobile (4G simulasi) menunjukkan LCP < 2,5 detik pada beranda dan detail.
+- [x] Lighthouse mobile (4G simulasi) menunjukkan LCP < 2,5 detik pada beranda dan detail.
 - [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---

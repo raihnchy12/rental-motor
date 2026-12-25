@@ -1,8 +1,31 @@
-export default function AdminPolicyPage() {
+import { auth } from "@/auth";
+import { redirect } from "next/navigation";
+import {
+  getAllLatestPolicies,
+  getAllPolicyVersions,
+  getPolicyTargets,
+} from "@/server/queries/policy";
+import { PolicyForm } from "@/components/admin/PolicyForm";
+
+export default async function AdminPolicyPage() {
+  const session = await auth();
+
+  if (session?.user.role !== "OWNER") {
+    redirect("/admin/dashboard");
+  }
+
+  const [latestPolicies, allPolicies, { types, units }] = await Promise.all([
+    getAllLatestPolicies(),
+    getAllPolicyVersions(),
+    getPolicyTargets(),
+  ]);
+
   return (
-    <div>
-      <h1 className="text-2xl font-bold">Manajemen Policy</h1>
-      <p className="text-muted-foreground mt-2">Pengaturan tarif dan denda (Khusus OWNER).</p>
-    </div>
+    <PolicyForm
+      latestPolicies={latestPolicies}
+      allPolicies={allPolicies}
+      types={types}
+      units={units}
+    />
   );
 }

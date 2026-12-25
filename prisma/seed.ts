@@ -9,9 +9,9 @@ async function main() {
   console.log("🌱 Memulai seeding database...");
 
   // 1. Seed User OWNER
-  const email = process.env.SEED_OWNER_EMAIL || "owner@rentalmotor.com";
+  const email = process.env.SEED_OWNER_EMAIL || "owner@example.com";
   const nama = process.env.SEED_OWNER_NAME || "Owner Rental Motor";
-  const password = process.env.SEED_OWNER_PASSWORD || "Admin123!Secure";
+  const password = process.env.SEED_OWNER_PASSWORD || "raihannur122";
 
   console.log(`👤 Menyimpan user owner: ${email}`);
   const passwordHash = await bcrypt.hash(password, 12);

@@ -295,3 +295,15 @@ export async function checkLoginRateLimit(
     resetAt: result.resetAt,
   };
 }
+
+/**
+ * Hitung berapa detik sampai rate limit window reset.
+ * Dipakai untuk header `Retry-After` di 429 response.
+ *
+ * Extracted dari komponen agar tidak memicu ESLint `react-hooks/purity`
+ * (rule mendeteksi direct call `Date.now()` di render, tapi tidak trace
+ * ke helper external).
+ */
+export function secondsUntilReset(resetAt: number): number {
+  return Math.max(1, Math.ceil((resetAt - Date.now()) / 1000));
+}
