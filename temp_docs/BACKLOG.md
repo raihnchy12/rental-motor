@@ -2427,7 +2427,7 @@ Optimalkan performa publik: next/image dengan ukuran eksplisit dan priority untu
 - **Story:** US-3.6 — Cek riwayat
 - **Estimate:** 3h
 - **Dependencies:** BKG-011
-- **Status:** [ ] In Progress (implementasi & unit test selesai; menunggu full `pnpm test` dengan Docker)
+- **Status:** [x] Completed
 
 **Description:**
 
