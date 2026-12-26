@@ -2407,7 +2407,7 @@ Tambahkan SEO dasar: generateMetadata per halaman (title, description, canonical
 - **Story:** US-3.1 — Katalog & detail
 - **Estimate:** 3h
 - **Dependencies:** CAT-003
-- **Status:** [ ] In Progress (optimasi & Lighthouse mobile selesai; menunggu full `pnpm test` dengan Docker)
+- **Status:** [x]  Completed
 
 **Description:**
 
@@ -2416,7 +2416,7 @@ Optimalkan performa publik: next/image dengan ukuran eksplisit dan priority untu
 **Acceptance Criteria:**
 
 - [x] Lighthouse mobile (4G simulasi) menunjukkan LCP < 2,5 detik pada beranda dan detail.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
@@ -2427,7 +2427,7 @@ Optimalkan performa publik: next/image dengan ukuran eksplisit dan priority untu
 - **Story:** US-3.6 — Cek riwayat
 - **Estimate:** 3h
 - **Dependencies:** BKG-011
-- **Status:** [ ] Not Started
+- **Status:** [ ] In Progress (implementasi & unit test selesai; menunggu full `pnpm test` dengan Docker)
 
 **Description:**
 
@@ -2435,7 +2435,7 @@ Buat halaman src/app/(public)/cek-booking/page.tsx: form kode booking + nomor HP
 
 **Acceptance Criteria:**
 
-- [ ] Kode+HP benar menampilkan booking, kombinasi salah menampilkan pesan generik.
+- [x] Kode+HP benar menampilkan booking, kombinasi salah menampilkan pesan generik.
 - [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---

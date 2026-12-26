@@ -1,16 +1,19 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { bookingSchema } from "@/lib/zod-schemas";
+import { bookingSchema, cekBookingSchema } from "@/lib/zod-schemas";
 import { resolvePolicy } from "@/lib/policy";
 import { toSnapshot } from "@/lib/policy-core";
 import { validateBookingWindow, hitungHarga } from "@/lib/pricing";
 import { cekBentrok } from "@/lib/availability";
 import { writeAudit } from "@/lib/audit";
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { generateKode } from "@/lib/utils";
 import { isExclusionViolation, isUniqueViolation, uniqueViolationField } from "@/lib/db-errors";
 import { verifyTurnstile } from "@/lib/turnstile";
+import { rateLimit } from "@/lib/rate-limit";
+import type { BookingLookupResult } from "@/types";
 import { Prisma } from "@prisma/client";
 
 function safeRevalidate(paths: string[]) {
@@ -254,4 +257,69 @@ export async function createBooking(input: unknown) {
     console.error("Create Booking Error:", error);
     return { ok: false as const, error: "SISTEM_ERROR" };
   }
+}
+
+export async function lookupBooking(
+  input: unknown
+): Promise<{ ok: true; data: BookingLookupResult } | { ok: false; error: string }> {
+  const parsed = cekBookingSchema.safeParse(input);
+  if (!parsed.success) {
+    return { ok: false, error: "INVALID_INPUT" };
+  }
+
+  let ip = "unknown";
+  try {
+    const h = await headers();
+    ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+  } catch {
+    // Tidak dalam request context (mis. unit test / CLI script)
+  }
+
+  const rl = await rateLimit(`cek-booking:${ip}`, {
+    limit: 10,
+    windowSec: 15 * 60,
+  });
+  if (!rl.ok) {
+    return { ok: false, error: "TERLALU_BANYAK_PERCOBAAN" };
+  }
+
+  const booking = await prisma.booking.findFirst({
+    where: {
+      kodeBooking: parsed.data.kodeBooking,
+      customer: { noHp: parsed.data.noHp },
+    },
+    select: {
+      kodeBooking: true,
+      status: true,
+      mulai: true,
+      selesai: true,
+      totalHarga: true,
+      dpNominal: true,
+      depositNominal: true,
+      unit: {
+        select: {
+          tipe: true,
+          platNomor: true,
+        },
+      },
+    },
+  });
+
+  if (!booking) {
+    return { ok: false, error: "BOOKING_TIDAK_DITEMUKAN" };
+  }
+
+  return {
+    ok: true,
+    data: {
+      kodeBooking: booking.kodeBooking,
+      status: booking.status,
+      mulai: booking.mulai.toISOString(),
+      selesai: booking.selesai.toISOString(),
+      totalHarga: booking.totalHarga,
+      dpNominal: booking.dpNominal ?? 0,
+      depositNominal: booking.depositNominal ?? 0,
+      unit: booking.unit,
+    },
+  };
 }

@@ -349,7 +349,7 @@ export default async function BookingSuksesPage({ params }: { params: Promise<{ 
           Kembali ke Beranda
         </Link>
         <Link
-          href="/cek-status"
+          href="/cek-booking"
           className={cn(buttonVariants({ variant: "outline" }), "w-full sm:w-auto")}
         >
           Cek Status Booking

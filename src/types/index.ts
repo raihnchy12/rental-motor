@@ -52,3 +52,17 @@ export interface ApiResponse<T = unknown> {
   error?: string;
   message?: string;
 }
+
+export interface BookingLookupResult {
+  kodeBooking: string;
+  status: BookingStatus;
+  mulai: string;
+  selesai: string;
+  totalHarga: number;
+  dpNominal: number;
+  depositNominal: number;
+  unit: {
+    tipe: string;
+    platNomor: string;
+  };
+}

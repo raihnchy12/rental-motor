@@ -189,17 +189,21 @@ export const availabilitySchema = z.object({
 // ==========================================
 // BOOKING SCHEMA LENGKAP (BKG-001)
 // ==========================================
+export function normalizeNoHp(val: string): string {
+  let clean = val.replace(/\D/g, "");
+  if (clean.startsWith("62")) clean = "0" + clean.slice(2);
+  return clean;
+}
+
+const noHpSchema = z
+  .string()
+  .transform(normalizeNoHp)
+  .pipe(z.string().regex(/^08\d{8,11}$/, "Format nomor HP tidak valid (contoh: 08123456789)"));
+
 export const bookingSchema = z.object({
   unitId: z.string().min(1, "Unit ID tidak valid"),
   nama: z.string().min(2, "Nama minimal 2 karakter").max(100),
-  noHp: z
-    .string()
-    .transform((val) => {
-      let clean = val.replace(/\D/g, "");
-      if (clean.startsWith("62")) clean = "0" + clean.slice(2);
-      return clean;
-    })
-    .pipe(z.string().regex(/^08\d{8,11}$/, "Format nomor HP tidak valid (contoh: 08123456789)")),
+  noHp: noHpSchema,
   email: z.string().email("Format email tidak valid").optional().or(z.literal("")),
   mulai: z.string().datetime({ offset: true }).or(z.string().datetime()),
   selesai: z.string().datetime({ offset: true }).or(z.string().datetime()),
@@ -214,3 +218,17 @@ export const bookingSchema = z.object({
 });
 
 export type BookingFormValues = z.infer<typeof bookingSchema>;
+
+// ==========================================
+// CEK BOOKING SCHEMA (TRK-001)
+// ==========================================
+export const cekBookingSchema = z.object({
+  kodeBooking: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .regex(/^RMJ-[0-9A-HJKMNP-TV-Z]{6}$/, "Format kode booking tidak valid (contoh: RMJ-ABC123)"),
+  noHp: noHpSchema,
+});
+
+export type CekBookingFormValues = z.infer<typeof cekBookingSchema>;

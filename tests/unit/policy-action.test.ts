@@ -71,10 +71,9 @@ describe("Server Action - upsertPolicy (POL-003)", () => {
         const tx = {
           policy: {
             findFirst: vi.fn().mockResolvedValue(null), // Belum ada policy
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             create: vi
               .fn()
-              .mockImplementation((args: any) =>
+              .mockImplementation((args: { data: Record<string, unknown> }) =>
                 Promise.resolve({ id: "pol-1", version: 1, ...args.data })
               ),
           },
@@ -98,10 +97,9 @@ describe("Server Action - upsertPolicy (POL-003)", () => {
         const tx = {
           policy: {
             findFirst: vi.fn().mockResolvedValue({ version: 1 }), // Versi 1 sudah ada
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             create: vi
               .fn()
-              .mockImplementation((args: any) =>
+              .mockImplementation((args: { data: Record<string, unknown> }) =>
                 Promise.resolve({ id: "pol-2", version: 2, ...args.data })
               ),
           },
