@@ -2436,7 +2436,7 @@ Buat halaman src/app/(public)/cek-booking/page.tsx: form kode booking + nomor HP
 **Acceptance Criteria:**
 
 - [x] Kode+HP benar menampilkan booking, kombinasi salah menampilkan pesan generik.
-- [ ] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
+- [x] `pnpm typecheck`, `pnpm lint`, dan `pnpm test` lulus tanpa error
 
 ---
 
